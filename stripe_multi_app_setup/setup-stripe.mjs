@@ -23,7 +23,7 @@ function pct(name) {
 
 const secret = must("STRIPE_SECRET_KEY");
 if (mode === "test" && !secret.startsWith("sk_test_")) throw new Error("Test mode requires an sk_test_ Stripe secret key.");
-if (mode === "live" && !secret.startsWith("sk_live_")) throw new Error("Live mode requires an sk_live_ Stripe secret key.");
+if (mode !== "test") throw new Error("Only test mode is permitted in this development build.");
 
 const cfg = {
   landhaul: {
